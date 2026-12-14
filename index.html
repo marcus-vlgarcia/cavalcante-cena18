@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planejamento Semestral — Consolidado Geral | Cavalcante Enterprise</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0a1f3c;--navy2:#0d2a52;--ink:#1c2b3a;--muted:#7a8a9c;--line:#e6ebf2;
+    --bg:#f4f6fa;--card:#fff;--blue:#2f6fed;--green:#1faa6b;--amber:#e8a13a;--red:#e05252;
+  }
+  html,body{height:100%}
+  body{font-family:"Segoe UI",Inter,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+  .app{display:flex;height:100vh}
+  /* SIDEBAR */
+  aside{width:210px;min-width:210px;background:linear-gradient(180deg,var(--navy2),var(--navy) 55%);color:#cfe0f5;display:flex;flex-direction:column}
+  .logo{padding:16px 18px 14px;background:#fff}
+  .logo .name{font-family:"Brush Script MT","Segoe Script",cursive;font-size:34px;line-height:1;color:#1d4e9e;font-weight:700}
+  .logo .sub{font-size:8px;letter-spacing:5px;color:#5b7ca8;margin-top:2px}
+  .ws{font-size:9.5px;letter-spacing:1.6px;color:#7e97b8;padding:16px 18px 8px}
+  nav{padding:0 10px}
+  nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:1px solid transparent;color:#b9cde8;
+    font-size:13.5px;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;font-family:inherit}
+  nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+  nav button.active{background:rgba(47,111,237,.22);border-color:rgba(120,170,255,.45);color:#fff}
+  nav .ic{width:16px;text-align:center;opacity:.85;font-size:13px}
+  .side-foot{margin-top:auto;padding:16px 18px;font-size:10.5px;color:#63799a;display:flex;justify-content:space-between}
+  .side-foot b{color:#8fb3e8}
+  /* MAIN */
+  main{flex:1;display:flex;flex-direction:column;min-width:0}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:14px}
+  header h1{font-size:16.5px;font-weight:650}
+  .editing{font-size:11px;color:var(--green);background:#e7f7ef;border:1px solid #bfe8d2;padding:3px 10px;border-radius:20px}
+  .editing::before{content:"● ";font-size:8px}
+  header .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .head-right{margin-left:auto;display:flex;align-items:center;gap:18px}
+  .restricted{font-size:11.5px;color:#8a6d2f;background:#fdf6e3;border:1px solid #f0dfae;padding:6px 12px;border-radius:8px;cursor:pointer}
+  .user{text-align:right}
+  .user .n{font-size:13px;font-weight:650}
+  .user .r{font-size:10.5px;color:var(--muted)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .content{padding:18px 22px;overflow:auto}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(20,40,70,.04)}
+  .card .label{font-size:10px;letter-spacing:1.2px;color:var(--muted);font-weight:650;display:flex;justify-content:space-between}
+  .card .big{font-size:27px;font-weight:700;margin-top:8px}
+  .card .big small{font-size:12px;color:var(--muted);font-weight:500}
+  .card .delta{font-size:11.5px;color:var(--green);font-weight:600}
+  .bar{height:5px;background:#e9eef5;border-radius:4px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--navy);border-radius:4px;transition:width .6s}
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(20,40,70,.04)}
+  .panel h2{font-size:14.5px;font-weight:650;display:flex;align-items:center;gap:8px}
+  .panel .psub{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .chip{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:8px;background:#fbfcfe}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px}
+  th{font-size:9.5px;letter-spacing:1px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:650}
+  td{padding:13px 10px;border-bottom:1px solid #eef2f7;vertical-align:middle;color:#3c4c5e}
+  td:first-child{font-weight:650;color:var(--ink)}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#f6f9ff}
+  tbody tr.sel{background:#eef4ff}
+  .prog{display:flex;align-items:center;gap:8px;font-weight:650;color:var(--ink)}
+  .prog .bar{width:44px;margin:0}
+  .pill{font-size:11px;padding:5px 12px;border-radius:8px;border:1px solid;white-space:nowrap;display:inline-block;text-align:center}
+  .pill.blue{color:var(--blue);border-color:#c9dbfb;background:#f2f7ff}
+  .pill.green{color:var(--green);border-color:#bfe8d2;background:#eefaf3}
+  .pill.amber{color:#b97a1e;border-color:#f0dfae;background:#fdf6e3}
+  .pill.red{color:var(--red);border-color:#f5c6c6;background:#fdf0f0}
+  /* NOTES */
+  .notes-head{display:flex;align-items:baseline}
+  .notes-head .dot{color:var(--amber);font-size:10px}
+  .words{margin-left:auto;font-size:11px;color:var(--muted)}
+  .toolbar{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:9px 2px;margin-top:14px;font-size:12.5px;color:#3c4c5e}
+  .toolbar button{background:none;border:none;cursor:pointer;font-size:13px;color:#3c4c5e;padding:2px 4px;border-radius:4px;font-family:inherit}
+  .toolbar button:hover{background:#eef2f7}
+  .toolbar .sync{margin-left:auto;font-size:11px;color:var(--muted)}
+  #editor{outline:none;font-size:14px;line-height:1.65;padding:16px 2px;min-height:340px;color:#26364a;caret-color:var(--blue)}
+  #editor p{margin-bottom:14px}
+  @media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}aside{width:180px;min-width:180px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo" id="logo" title="">
+      <div class="name">Cavalcante</div>
+      <div class="sub">ENTERPRISE</div>
+    </div>
+    <div class="ws">WORKSPACE CORPORATIVO</div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><span>Cavalcante Workspace</span><b>v4.2</b></div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1><span id="pageTitle">Planejamento Semestral — Consolidado Geral</span>
+          <span class="editing" id="editingBadge">Editando agora</span></h1>
+        <div class="sub">Diretoria Executiva • Documento Interno Confidencial</div>
+      </div>
+      <div class="head-right">
+        <div class="restricted" id="restricted">⚠ Acesso Restrito</div>
+        <div class="user"><div class="n">Manoela</div><div class="r">Diretoria / Planejamento</div></div>
+        <div class="avatar">M</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="cards" id="cards"></section>
+      <div class="grid">
+        <section class="panel">
+          <h2><span id="tableTitle">Cronograma de Pilares Estratégicos</span><span class="chip" id="tableChip">Ciclo Semestral</span></h2>
+          <div class="psub" id="tableSub">Visão consolidada por bimestre operacional</div>
+          <table>
+            <thead><tr id="thead"></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </section>
+
+        <section class="panel">
+          <div class="notes-head">
+            <div>
+              <h2><span class="dot">●</span> Notas e Diretrizes do Semestre</h2>
+              <div class="psub">Rascunho executivo • Diretoria de Planejamento</div>
+            </div>
+            <div class="words"><span id="wordCount">38</span> palavras</div>
+          </div>
+          <div class="toolbar">
+            <button data-cmd="bold"><b>B</b></button>
+            <button data-cmd="italic"><i>I</i></button>
+            <button data-cmd="underline"><u>U</u></button>
+            <span style="border-left:1px solid var(--line);padding-left:14px">Texto Normal</span>
+            <span class="sync" id="sync">Sincronizado</span>
+          </div>
+          <div id="editor" contenteditable="true" spellcheck="false">
+            <p>DIRETRIZES GERAIS — PLANEJAMENTO SEMESTRAL</p>
+            <p>1. Alinhamento Estratégico:<br>
+            Consolidar as metas bimestrais entre as diretorias comercial, operacional e financeira, garantindo previsibilidade de caixa e foco nas contas prioritárias da Cavalcante Enterprise.</p>
+            <p>2. Próximos passos e revisão executiva:<br>Prec</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const PAGES = {
+  geral:{icon:"⌂",label:"Visão Geral",title:"Visão Geral — Painel Executivo",
+    cards:[["FRENTES ESTRATÉGICAS","12","ativas",null],["EXECUÇÃO DO SEMESTRE","64%","","+4% bimestre",64],
+           ["ORÇAMENTO COMPROMETIDO","71%","dentro da meta",null,71],["REVISÕES PENDENTES","3","prioritárias",null]],
+    table:["Resumo das Diretorias","Consolidado do ciclo atual","Ciclo Semestral"],
+    cols:["DIRETORIA","RESPONSÁVEL","FOCO DO BIMESTRE","PRÓXIMA ENTREGA","AVANÇO","STATUS"],
+    rows:[["Comercial","Equipe de Contas","Expansão regional","Abertura de contas",78,"Em andamento","blue"],
+          ["Operacional","Fluxos e Processos","Padronização interna","Relatório conselho",92,"Aprovado","green"],
+          ["Financeira","Controladoria","Previsibilidade de caixa","Revisão diretoria",42,"Prioridade","red"]]},
+  planejamento:{icon:"▦",label:"Planejamento Semestral",title:"Planejamento Semestral — Consolidado Geral",
+    cards:[["FRENTES ESTRATÉGICAS","12","ativas",null],["EXECUÇÃO DO SEMESTRE","64%","","+4% bimestre",64],
+           ["ORÇAMENTO COMPROMETIDO","71%","dentro da meta",null,71],["REVISÕES PENDENTES","3","prioritárias",null]],
+    table:["Cronograma de Pilares Estratégicos","Visão consolidada por bimestre operacional","Ciclo Semestral"],
+    cols:["PILAR ESTRATÉGICO","1º BIMESTRE","2º BIMESTRE","3º BIMESTRE","AVANÇO","STATUS"],
+    rows:[["Expansão Comercial","Mapeamento regional","Abertura de contas","Consolidação carteira",78,"Em andamento","blue"],
+          ["Eficiência Operacional","Auditoria de fluxos","Padronização interna","Revisão de SLAs",92,"Aprovado","green"],
+          ["Governança & Compliance","Revisão de políticas","Comitê de risco","Relatório conselho",55,"Em revisão","amber"],
+          ["Infraestrutura & Tecnologia","Migração de dados","Integração ERP","Segurança de rede",68,"Em andamento","blue"],
+          ["Gestão de Pessoas","Plano de liderança","Avaliação de metas","Retenção & cultura",60,"Em andamento","blue"],
+          ["Revisão Orçamentária","Alocação de centros","Ajuste de margens","Fechamento diretoria",42,"Prioridade","red"]]},
+  cronograma:{icon:"▤",label:"Cronograma",title:"Cronograma — Marcos do Semestre",
+    cards:[["MARCOS DO CICLO","18","programados",null],["CONCLUÍDOS","11","no prazo",null,61],
+           ["EM ANDAMENTO","5","frentes",null],["ATRASADOS","2","requer atenção",null]],
+    table:["Marcos por Bimestre","Entregas e responsáveis","Ciclo Semestral"],
+    cols:["MARCO","1º BIMESTRE","2º BIMESTRE","3º BIMESTRE","AVANÇO","STATUS"],
+    rows:[["Abertura de contas","Mapeamento","Prospecção ativa","Consolidação",78,"Em andamento","blue"],
+          ["Integração ERP","Levantamento","Migração de dados","Homologação",68,"Em andamento","blue"],
+          ["Fechamento diretoria","Alocação","Ajuste de margens","Apresentação final",42,"Prioridade","red"]]},
+  orcamento:{icon:"◎",label:"Orçamento",title:"Orçamento — Comprometido x Previsto",
+    cards:[["ORÇAMENTO TOTAL","R$ 4,8 mi","semestre",null],["COMPROMETIDO","71%","dentro da meta",null,71],
+           ["EXECUTADO","58%","até o bimestre",null,58],["RESERVA","12%","contingência",null]],
+    table:["Alocação por Centro de Custo","Valores consolidados do semestre","Ciclo Semestral"],
+    cols:["CENTRO DE CUSTO","PREVISTO","COMPROMETIDO","SALDO","AVANÇO","STATUS"],
+    rows:[["Comercial","R$ 1,4 mi","R$ 1,1 mi","R$ 0,3 mi",78,"Em andamento","blue"],
+          ["Operacional","R$ 1,2 mi","R$ 1,1 mi","R$ 0,1 mi",92,"Aprovado","green"],
+          ["Tecnologia","R$ 0,9 mi","R$ 0,6 mi","R$ 0,3 mi",68,"Em andamento","blue"],
+          ["Pessoas","R$ 0,8 mi","R$ 0,5 mi","R$ 0,3 mi",60,"Em revisão","amber"]]},
+  metas:{icon:"↗",label:"Metas & OKRs",title:"Metas & OKRs — Ciclo Semestral",
+    cards:[["OBJETIVOS","6","ativos",null],["RESULTADOS-CHAVE","19","monitorados",null],
+           ["ATINGIMENTO MÉDIO","67%","do ciclo",null,67],["EM RISCO","3","resultados",null]],
+    table:["Objetivos do Semestre","Progresso por resultado-chave","Ciclo Semestral"],
+    cols:["OBJETIVO","RESULTADO-CHAVE","META","ATUAL","AVANÇO","STATUS"],
+    rows:[["Expandir carteira","Novas contas ativas","120","94",78,"Em andamento","blue"],
+          ["Eficiência operacional","SLA médio","95%","92%",92,"Aprovado","green"],
+          ["Governança","Políticas revisadas","14","8",55,"Em revisão","amber"]]},
+  relatorios:{icon:"▧",label:"Relatórios",title:"Relatórios — Documentos do Ciclo",
+    cards:[["RELATÓRIOS","24","publicados",null],["PENDENTES","3","prioritários",null],
+           ["ATUALIZADOS HOJE","5","documentos",null],["COMPARTILHADOS","9","diretorias",null]],
+    table:["Relatórios Recentes","Atualizados pela Diretoria de Planejamento","Ciclo Semestral"],
+    cols:["RELATÓRIO","ÁREA","PERÍODO","VERSÃO","AVANÇO","STATUS"],
+    rows:[["Consolidado Geral","Planejamento","Semestre","v4.2",64,"Em andamento","blue"],
+          ["Revisão de SLAs","Operacional","2º bimestre","v2.0",92,"Aprovado","green"],
+          ["Fechamento Diretoria","Financeira","Semestre","v0.9",42,"Prioridade","red"]]},
+  notas:{icon:"✎",label:"Notas Executivas",title:"Notas Executivas — Rascunhos",
+    cards:[["RASCUNHOS","7","em aberto",null],["DIRETRIZES","12","registradas",null],
+           ["REVISÕES","3","prioritárias",null],["SINCRONIZAÇÃO","Ativa","workspace",null]],
+    table:["Notas do Semestre","Rascunhos da Diretoria de Planejamento","Ciclo Semestral"],
+    cols:["NOTA","TEMA","AUTORIA","ATUALIZAÇÃO","AVANÇO","STATUS"],
+    rows:[["Diretrizes Gerais","Planejamento semestral","Manoela","Agora",64,"Em andamento","blue"],
+          ["Revisão Executiva","Próximos passos","Manoela","Hoje",42,"Prioridade","red"]]}
+};
+const ORDER=["geral","planejamento","cronograma","orcamento","metas","relatorios","notas"];
+const nav=document.getElementById("nav");
+ORDER.forEach(k=>{
+  const b=document.createElement("button");
+  b.dataset.page=k;
+  b.innerHTML=`<span class="ic">${PAGES[k].icon}</span>${PAGES[k].label}`;
+  b.onclick=()=>render(k);
+  nav.appendChild(b);
+});
+function render(key){
+  const p=PAGES[key];
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
+  document.getElementById("pageTitle").textContent=p.title;
+  document.title=p.title+" | Cavalcante Enterprise";
+  document.getElementById("cards").innerHTML=p.cards.map(c=>`
+    <div class="card"><div class="label">${c[0]}<span>${c[3]&&c[3].includes("bimestre")?"▦":""}</span></div>
+    <div class="big">${c[1]} <small>${c[2]||""}</small> ${c[3]?`<span class="delta">${c[3]}</span>`:""}</div>
+    ${c[4]!=null?`<div class="bar"><i style="width:${c[4]}%"></i></div>`:""}</div>`).join("");
+  document.getElementById("tableTitle").textContent=p.table[0];
+  document.getElementById("tableSub").textContent=p.table[1];
+  document.getElementById("tableChip").textContent=p.table[2];
+  document.getElementById("thead").innerHTML=p.cols.map(c=>`<th>${c}</th>`).join("");
+  document.getElementById("tbody").innerHTML=p.rows.map(r=>`<tr>
+    ${r.slice(0,4).map(c=>`<td>${c}</td>`).join("")}
+    <td><div class="prog"><span class="bar"><i style="width:${r[4]}%;background:${r[4]>=90?"var(--green)":r[4]<50?"var(--red)":"var(--navy)"}"></i></span>${r[4]}%</div></td>
+    <td><span class="pill ${r[6]}">${r[5]}</span></td></tr>`).join("");
+  document.querySelectorAll("#tbody tr").forEach(tr=>tr.onclick=()=>{
+    document.querySelectorAll("#tbody tr").forEach(x=>x.classList.remove("sel"));
+    tr.classList.add("sel");
+  });
+  if(key==="notas") focusEditor();
+}
+render("planejamento");
+
+/* Editor: contagem de palavras + sincronização */
+const editor=document.getElementById("editor"), sync=document.getElementById("sync");
+let timer;
+function countWords(){
+  const t=editor.innerText.trim();
+  document.getElementById("wordCount").textContent=t?t.split(/\s+/).length:0;
+}
+editor.addEventListener("input",()=>{
+  countWords();
+  sync.textContent="Salvando…";
+  clearTimeout(timer);
+  timer=setTimeout(()=>sync.textContent="Sincronizado",900);
+});
+countWords();
+document.querySelectorAll(".toolbar button").forEach(b=>{
+  b.addEventListener("mousedown",e=>{e.preventDefault();document.execCommand(b.dataset.cmd);editor.focus();});
+});
+function focusEditor(){
+  editor.focus();
+  const r=document.createRange();r.selectNodeContents(editor);r.collapse(false);
+  const s=getSelection();s.removeAllRanges();s.addRange(r);
+}
+window.addEventListener("load",()=>setTimeout(focusEditor,300));
+/* Tela cheia: duplo clique no logo ou no selo Acesso Restrito */
+const fs=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById("logo").addEventListener("dblclick",fs);
+document.getElementById("restricted").addEventListener("dblclick",fs);
+</script>
+</body>
+</html>
