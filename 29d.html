@@ -73,15 +73,17 @@ const imgs=FOTOS.map(f=>{
 });
 let i=0, ready=false;
 function show(n){
-  i=Math.max(0,Math.min(FOTOS.length-1,n));
+  i=((n%FOTOS.length)+FOTOS.length)%FOTOS.length;
   imgs.forEach((im,k)=>im.classList.toggle("on",k===i));
   caption.textContent=FOTOS[i].label;
   caption.classList.toggle("on",ready);
   counter.textContent=(i+1)+" / "+FOTOS.length;
-  prev.disabled=i===0; next.disabled=i===FOTOS.length-1;
+  prev.disabled=false; next.disabled=false;
 }
 prev.onclick=()=>show(i-1);
 next.onclick=()=>show(i+1);
+document.addEventListener("click",()=>document.body.focus());
+frame.addEventListener("click",e=>{ if(ready && !e.target.closest(".arrow")) show(i+1); });
 document.addEventListener("keydown",e=>{
   if(!ready) return;
   if(e.key==="ArrowRight"||e.key===" ") {e.preventDefault();show(i+1);}
