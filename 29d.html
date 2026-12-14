@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Cavalcante — Ambientes | Cavalcante Enterprise</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:"Segoe UI",Inter,Helvetica,Arial,sans-serif;background:#fff;overflow:hidden}
+  /* LOADING */
+  #loader{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:20;transition:opacity .6s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .name{font-family:"Brush Script MT","Segoe Script",cursive;font-size:64px;line-height:1;color:#1d4e9e;font-weight:700}
+  #loader .sub{font-size:10px;letter-spacing:7px;color:#5b7ca8;margin-top:-10px}
+  #loader .msg{font-size:13px;color:#7a8a9c;margin-top:14px}
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid #e6ebf2;border-top-color:#2f6fed;animation:sp 0.9s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .loadbar{width:240px;height:4px;background:#e9eef5;border-radius:4px;overflow:hidden}
+  .loadbar i{display:block;height:100%;width:0;background:#2f6fed;border-radius:4px;transition:width .25s linear}
+  /* GALERIA */
+  #stage{position:fixed;inset:0;background:#fff;padding:18px;display:flex;align-items:center;justify-content:center}
+  .frame{position:relative;width:100%;height:100%;background:#f4f6fa;overflow:hidden}
+  .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+  .frame img.on{opacity:1}
+  .caption{position:absolute;left:22px;bottom:18px;background:rgba(10,31,60,.55);color:#fff;backdrop-filter:blur(6px);
+    font-size:13px;letter-spacing:.4px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .45s}
+  .caption.on{opacity:1}
+  .counter{position:absolute;right:22px;bottom:18px;background:rgba(10,31,60,.45);color:#fff;backdrop-filter:blur(6px);
+    font-size:12px;padding:7px 12px;border-radius:20px}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(255,255,255,.35);color:#12325e;font-size:26px;line-height:1;backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s;z-index:5}
+  .arrow:hover{background:rgba(255,255,255,.65)}
+  .arrow:disabled{opacity:.25;cursor:default}
+  #prev{left:26px}#next{right:26px}
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="name">Cavalcante</div>
+  <div class="sub">ENTERPRISE</div>
+  <div class="spin"></div>
+  <div class="loadbar"><i id="loadFill"></i></div>
+  <div class="msg">Carregando ambientes da Casa Cavalcante…</div>
+</div>
+
+<div id="stage">
+  <div class="frame" id="frame">
+    <div class="caption" id="caption"></div>
+    <div class="counter" id="counter"></div>
+    <button class="arrow" id="prev" aria-label="Foto anterior">‹</button>
+    <button class="arrow" id="next" aria-label="Próxima foto">›</button>
+  </div>
+</div>
+
+<script>
+const FOTOS=[
+  {src:"fotos/01-brinquedoteca.jpg",       label:"Casa Cavalcante — Brinquedoteca"},
+  {src:"fotos/02-quarto-1.jpg",            label:"Casa Cavalcante — Quarto 1"},
+  {src:"fotos/03-quarto-2.jpg",            label:"Casa Cavalcante — Quarto 2"},
+  {src:"fotos/04-quarto-3.jpg",            label:"Casa Cavalcante — Quarto 3"},
+  {src:"fotos/05-refeitorio.jpg",          label:"Casa Cavalcante — Refeitório"},
+  {src:"fotos/06-sala-de-convivencia.jpg", label:"Casa Cavalcante — Sala de Convivência"}
+];
+const frame=document.getElementById("frame");
+const caption=document.getElementById("caption");
+const counter=document.getElementById("counter");
+const prev=document.getElementById("prev"), next=document.getElementById("next");
+const imgs=FOTOS.map(f=>{
+  const im=new Image(); im.src=f.src; im.alt=f.label;
+  frame.insertBefore(im,caption); return im;
+});
+let i=0, ready=false;
+function show(n){
+  i=Math.max(0,Math.min(FOTOS.length-1,n));
+  imgs.forEach((im,k)=>im.classList.toggle("on",k===i));
+  caption.textContent=FOTOS[i].label;
+  caption.classList.toggle("on",ready);
+  counter.textContent=(i+1)+" / "+FOTOS.length;
+  prev.disabled=i===0; next.disabled=i===FOTOS.length-1;
+}
+prev.onclick=()=>show(i-1);
+next.onclick=()=>show(i+1);
+document.addEventListener("keydown",e=>{
+  if(!ready) return;
+  if(e.key==="ArrowRight"||e.key===" ") {e.preventDefault();show(i+1);}
+  if(e.key==="ArrowLeft") {e.preventDefault();show(i-1);}
+});
+/* Loading de ~3 segundos, depois revela a primeira foto */
+show(0);
+const fill=document.getElementById("loadFill");
+let p=0;
+const tick=setInterval(()=>{
+  p+=Math.random()*14+6;
+  if(p>=100){p=100;clearInterval(tick);
+    setTimeout(()=>{
+      document.getElementById("loader").classList.add("done");
+      ready=true; show(0);
+    },250);
+  }
+  fill.style.width=p+"%";
+},280);
+</script>
+</body>
+</html>
