@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Ana Clara</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:-apple-system,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;color:#fff;overflow:hidden;
+    background:linear-gradient(180deg,#3a4356 0%,#232a38 45%,#141a26 100%)}
+  .screen{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:9dvh 28px 6dvh}
+  .avatar{width:104px;height:104px;border-radius:50%;background:linear-gradient(145deg,#8e9bb5,#5d6b86);
+    display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:600;color:#eef2f8;
+    box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  h1{font-size:34px;font-weight:600;margin-top:22px;letter-spacing:.2px}
+  .status{font-size:17px;color:rgba(255,255,255,.75);margin-top:6px;min-height:22px}
+  .grid{margin-top:auto;display:grid;grid-template-columns:repeat(3,72px);gap:26px 34px;justify-content:center}
+  .btn{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;color:#fff;cursor:pointer;font-family:inherit}
+  .btn .circle{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;font-size:26px;transition:background .2s}
+  .btn span{font-size:12px;color:rgba(255,255,255,.9)}
+  .btn.on .circle{background:#fff;color:#1c2432}
+  .end{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;color:#fff;cursor:pointer;font-family:inherit}
+  .end .circle{width:70px;height:70px;border-radius:50%;background:#ff3b30;display:flex;align-items:center;justify-content:center;
+    font-size:30px;transform:rotate(135deg);box-shadow:0 10px 26px rgba(255,59,48,.4)}
+  .end span{font-size:12px}
+  .hint{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.35)}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="avatar">AC</div>
+  <h1>Ana Clara</h1>
+  <div class="status" id="status">chamando…</div>
+
+  <div class="grid">
+    <button class="btn" id="mute"><div class="circle">🎙</div><span>mudo</span></button>
+    <button class="btn"><div class="circle">⌗</div><span>teclado</span></button>
+    <button class="btn" id="speaker"><div class="circle">🔊</div><span>alto-falante</span></button>
+    <button class="btn"><div class="circle">＋</div><span>adicionar</span></button>
+    <button class="btn"><div class="circle">🎥</div><span>FaceTime</span></button>
+    <button class="btn"><div class="circle">👤</div><span>contatos</span></button>
+  </div>
+
+  <button class="end" id="end"><div class="circle">📞</div><span>encerrar</span></button>
+</div>
+<div class="hint" id="hint">toque na tela para atender</div>
+
+<script>
+const status=document.getElementById("status"), hint=document.getElementById("hint");
+let state="calling", secs=0, timer=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function connect(){
+  if(state!=="calling")return;
+  state="connected"; secs=0; status.textContent=fmt(0); hint.textContent="";
+  timer=setInterval(()=>{secs++;status.textContent=fmt(secs);},1000);
+}
+/* Atende sozinha após ~6s de chamada, ou ao tocar na tela */
+setTimeout(connect,6000);
+document.body.addEventListener("click",e=>{
+  if(e.target.closest("button"))return;
+  connect();
+});
+document.getElementById("end").onclick=()=>{
+  clearInterval(timer); state="ended";
+  status.textContent="chamada encerrada"; hint.textContent="toque para ligar de novo";
+  setTimeout(()=>{ if(state==="ended"){state="calling";status.textContent="chamando…";
+    hint.textContent="toque na tela para atender"; setTimeout(connect,6000);} },2500);
+};
+["mute","speaker"].forEach(id=>{
+  document.getElementById(id).onclick=e=>e.currentTarget.classList.toggle("on");
+});
+</script>
+</body>
+</html>
